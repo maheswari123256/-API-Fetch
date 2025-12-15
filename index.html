@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Fetch Users</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+
+        tr:hover {
+            background: #f3f3f3;
+            cursor: pointer;
+        }
+
+        #details {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid black;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Users List (Fetched from API)</h2>
+    <table id="userTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Username</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <div id="details"></div>
+
+    <script>
+        const tableBody = document.querySelector("#userTable tbody");
+        const detailsBox = document.getElementById("details");
+
+        // 1️⃣ Fetch all users
+        fetch("https://jsonplaceholder.typicode.com/users")
+            .then(response => response.json())
+            .then(users => {
+                users.forEach(user => {
+                    // 2️⃣ Create table rows
+                    const row = document.createElement("tr");
+                    row.innerHTML = `
+                        <td>${user.id}</td>
+                        <td>${user.name}</td>
+                        <td>${user.username}</td>
+                        <td>${user.email}</td>
+                    `;
+
+                    // 3️⃣ On click → show user details
+                    row.addEventListener("click", () => {
+                        detailsBox.style.display = "block";
+                        detailsBox.innerHTML = `
+                            <h3>User Details</h3>
+                            <p><strong>ID:</strong> ${user.id}</p>
+                            <p><strong>Name:</strong> ${user.name}</p>
+                            <p><strong>Username:</strong> ${user.username}</p>
+                            <p><strong>Email:</strong> ${user.email}</p>
+                            <p><strong>Phone:</strong> ${user.phone}</p>
+                            <p><strong>Website:</strong> ${user.website}</p>
+                            <p><strong>City:</strong> ${user.address.city}</p>
+                            <p><strong>Company:</strong> ${user.company.name}</p>
+                        `;
+                    });
+
+                    tableBody.appendChild(row);
+                });
+            });
+    </script>
+
+</body>
+</html>
